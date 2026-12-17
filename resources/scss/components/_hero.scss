@@ -1,0 +1,86 @@
+// Cinematic homepage hero: the photograph spans the whole section; text sits
+// on either side of the ship with only localized shading for legibility.
+.hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 100vh; min-height: 100svh;
+    background: $navy-700; color: #fff;
+
+    &__media img {
+        position: absolute; inset: 0; z-index: -2;
+        width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%;
+    }
+
+    // Localized shading: a soft band behind the transparent header and the lower edge only.
+    &::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background:
+            linear-gradient(180deg, rgba($navy-900, .5) 0%, rgba($navy-900, 0) 18%),
+            linear-gradient(0deg, rgba($navy-900, .35) 0%, rgba($navy-900, 0) 22%);
+    }
+
+    &__inner {
+        position: relative; min-height: inherit;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+        padding: calc(#{$header-height} + 2rem) clamp(1.25rem, 4vw, 4.5rem) clamp(2rem, 6vh, 4rem);
+        max-width: 1760px; margin-inline: auto;
+    }
+
+    &__primary, &__secondary { position: relative; }
+    .eyebrow { color: #fff; text-shadow: 0 1px 12px rgba($navy-900, .55); }
+    // Soft radial shade that sits behind each text group only
+    &__primary::before, &__secondary::before {
+        content: ""; position: absolute; z-index: -1; pointer-events: none;
+        inset: -30% -25%;
+        background: radial-gradient(closest-side, rgba($navy-900, .5), rgba($navy-900, .22) 55%, rgba($navy-900, 0));
+    }
+
+    &__title {
+        margin: 0; color: #fff;
+        font-family: $font-family-display; font-weight: 800; letter-spacing: -.035em; line-height: 1.02;
+        font-size: clamp(2.1rem, 1rem + 4.4vw, 3.4rem);
+        text-shadow: 0 2px 30px rgba($navy-900, .35);
+        > span { display: block; }
+        .hero__accent { color: $gold; }
+    }
+
+    &__text { margin: 0 0 1.5rem; max-width: 36ch; font-size: clamp(1rem, .95rem + .3vw, 1.15rem); line-height: 1.6; color: rgba(#fff, .92); text-shadow: 0 1px 16px rgba($navy-900, .5); }
+    &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; .btn { white-space: nowrap; } }
+    &__note { margin: 1.75rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(#fff, .25); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(#fff, .78); }
+
+    // Portrait and small screens: heading over the sky, copy over the sea.
+    @media (max-aspect-ratio: 1/1), (max-width: 991.98px) {
+        &::before {
+            background:
+                linear-gradient(180deg, rgba($navy-900, .62) 0%, rgba($navy-900, .32) 34%, rgba($navy-900, 0) 50%),
+                linear-gradient(0deg, rgba($navy-900, .72) 0%, rgba($navy-900, .3) 30%, rgba($navy-900, 0) 46%);
+        }
+        &__primary::before, &__secondary::before { display: none; }
+        &__media img { object-position: 50% 60%; }
+    }
+
+    // Landscape desktop: heading left of the ship, copy and CTA right of it.
+    @media (min-width: 992px) and (min-aspect-ratio: 1/1) {
+        // The whole hero, header included, fits one viewport.
+        height: 100vh; height: 100svh; min-height: 600px;
+        &__inner {
+            height: 100%;
+            display: grid; align-content: stretch;
+            grid-template-columns: minmax(0, 40%) minmax(0, 1fr) minmax(290px, 26%);
+            grid-template-rows: minmax(0, 1fr);
+            padding-top: calc(#{$header-height} + clamp(1.5rem, 9vh, 6rem));
+        }
+        &__primary { grid-column: 1; grid-row: 1; align-self: start; }
+        &__secondary { grid-column: 3; grid-row: 1; align-self: end; margin-bottom: 3vh; }
+        &__title { font-size: clamp(2.6rem, .5rem + 3.4vw, 4.6rem); }
+        &__actions { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    }
+
+    // Entrance: left from the left, right from the right, once per load. The photo is never animated.
+    @media (prefers-reduced-motion: no-preference) {
+        &__primary { animation: hero-from-left .85s $ease .1s both; }
+        &__secondary { animation: hero-from-right .85s $ease .25s both; }
+    }
+}
+
+@keyframes hero-from-left { from { opacity: 0; transform: translate3d(-32px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes hero-from-right { from { opacity: 0; transform: translate3d(32px, 0, 0); } to { opacity: 1; transform: none; } }

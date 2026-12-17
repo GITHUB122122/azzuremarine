@@ -1,0 +1,30 @@
+// Azzure Marine Associates: site stylesheet.
+// Bootstrap is imported selectively (no full bundle, no Bootstrap JS).
+@import "settings";
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/forms/labels";
+@import "bootstrap/scss/forms/form-control";
+@import "bootstrap/scss/forms/form-select";
+@import "bootstrap/scss/helpers/visually-hidden";
+
+@import "fonts";
+@import "base";
+@import "components/header";
+@import "components/hero";
+@import "components/services";
+@import "components/about";
+@import "components/enquiry";
+@import "components/footer";
+@import "components/pages";

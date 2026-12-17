@@ -1,0 +1,64 @@
+// Brand tokens: refined maritime palette
+$navy: #0B2239;
+$navy-900: #071829;
+$navy-700: #143352;
+$teal: #087F8C;          // AA with white text
+$teal-light: #5FC4CC;    // teal accent on dark backgrounds
+$grey: #F5F7F8;
+$line: #DCE3E8;
+$line-dark: rgba(#fff, .16);
+$gold: #E0B749;          // sparing accent, echoes the logo
+$ink: #12263B;
+$muted: #586878;
+
+// Aliases kept for older partials
+$navy-800: $navy;
+$navy-600: #1e4a72;
+// Teal for text on white and soft grey: the brand teal is 4.4:1 on $grey, this is 5.0:1 (WCAG AA).
+$teal-text: #07767F;
+$teal-600: $teal;
+$teal-500: $teal;
+$teal-300: $teal-light;
+$neutral-50: $grey;
+$neutral-100: $line;
+$neutral-300: #c3ced6;
+
+$primary: $navy;
+$secondary: $teal;
+$body-color: $ink;
+$body-bg: #fff;
+$link-color: $teal-text;
+$link-hover-color: darken($teal, 8%);
+
+$font-family-sans-serif: "Inter", "Inter Fallback", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+$font-family-display: "Manrope", "Manrope Fallback", "Inter", "Segoe UI", system-ui, sans-serif;
+$font-family-serif: $font-family-display; // legacy alias
+$headings-font-family: $font-family-display;
+$headings-font-weight: 700;
+$headings-color: $navy;
+$headings-line-height: 1.12;
+$line-height-base: 1.65;
+
+$grid-gutter-width: 2.5rem;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px);
+
+$border-radius: 2px;
+$border-radius-lg: 3px;
+$btn-border-radius: 2px;
+$btn-border-radius-lg: 2px;
+$btn-font-weight: 600;
+$btn-padding-x: 1.25rem;
+$btn-padding-y: .7rem;
+$btn-padding-y-lg: .9rem;
+$btn-padding-x-lg: 1.6rem;
+$btn-font-size-lg: 1rem;
+$input-border-color: $line;
+$input-border-radius: 2px;
+$input-focus-border-color: $teal-text;
+$input-padding-y: .7rem;
+$focus-ring-color: rgba($teal, .35);
+$enable-shadows: false;
+$enable-smooth-scroll: true;
+
+$header-height: 80px;
+$ease: cubic-bezier(.2, .7, .2, 1);

@@ -1,0 +1,68 @@
+// Solid on inner pages; transparent over the homepage photograph until scrolled.
+.site-header {
+    position: sticky; top: 0; z-index: 1000;
+    background: $navy; color: #fff;
+    border-bottom: 1px solid $line-dark;
+    transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+
+    &__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: $header-height; }
+
+    &--overlay {
+        position: fixed; left: 0; right: 0;
+        background: transparent; border-bottom-color: rgba(#fff, .14);
+        &.is-scrolled, &.is-menu-open { background: rgba($navy, .97); border-bottom-color: $line-dark; box-shadow: 0 10px 30px rgba($navy-900, .25); }
+    }
+    &.is-scrolled:not(.site-header--overlay) { box-shadow: 0 8px 24px rgba($navy-900, .2); }
+}
+
+.brand {
+    display: inline-flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none;
+    &:hover { color: #fff; }
+    .brand-mark img { display: block; width: auto; }
+    &__text { display: flex; flex-direction: column; line-height: 1.05; }
+    &__name { font-family: $font-family-display; font-weight: 800; font-size: 1.12rem; letter-spacing: .08em; text-transform: uppercase; }
+    &__sub { margin-top: .3rem; font-size: .7rem; font-weight: 500; letter-spacing: .38em; text-transform: uppercase; color: rgba(#fff, .7); }
+    &__sub--plain { letter-spacing: .04em; text-transform: none; font-size: .85rem; }
+}
+
+.nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; border: 1px solid rgba(#fff, .35); border-radius: 2px; background: transparent; color: #fff;
+    @include media-breakpoint-up(lg) { display: none; }
+
+    &__bars, &__bars::before, &__bars::after { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .25s $ease, background-color .2s; }
+    &__bars { position: relative; }
+    &__bars::before, &__bars::after { content: ""; position: absolute; left: 0; }
+    &__bars::before { top: -6px; }
+    &__bars::after { top: 6px; }
+    &[aria-expanded="true"] .nav-toggle__bars { background: transparent; }
+    &[aria-expanded="true"] .nav-toggle__bars::before { transform: translateY(6px) rotate(45deg); }
+    &[aria-expanded="true"] .nav-toggle__bars::after { transform: translateY(-6px) rotate(-45deg); }
+}
+
+.primary-nav {
+    &__list { list-style: none; margin: 0; padding: 0; }
+    &__link { display: block; color: rgba(#fff, .88); text-decoration: none; font-size: .95rem; font-weight: 500; }
+    &__link:hover, &__link:focus-visible, &__link[aria-current="page"] { color: #fff; }
+
+    @include media-breakpoint-down(lg) {
+        position: absolute; left: 0; right: 0; top: 100%;
+        padding: .75rem 1.25rem 1.5rem; background: $navy; border-bottom: 1px solid $line-dark;
+        display: none;
+        &.is-open { display: block; }
+        &__link { padding: .95rem 0; border-bottom: 1px solid $line-dark; font-size: 1.05rem; }
+        &__link[aria-current="page"] { color: $teal-light; }
+        &__cta { margin-top: 1.25rem; width: 100%; }
+    }
+    @include media-breakpoint-up(lg) {
+        display: flex; align-items: center; gap: 2.25rem;
+        &__list { display: flex; gap: 2rem; }
+        &__link { position: relative; padding-block: .5rem; }
+        &__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: $teal-light; transform: scaleX(0); transform-origin: left; transition: transform .3s $ease; }
+        &__link:hover::after, &__link[aria-current="page"]::after { transform: scaleX(1); }
+        &__cta { padding: .6rem 1.1rem; font-size: .9rem; }
+    }
+}
+.no-js .primary-nav { @include media-breakpoint-down(lg) { position: static; display: block; } }
+.no-js .site-header__inner { flex-wrap: wrap; }
+.no-js .nav-toggle { display: none; }

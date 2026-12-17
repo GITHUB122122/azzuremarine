@@ -1,0 +1,38 @@
+// Self hosted variable fonts (latin subset, SIL Open Font License).
+@font-face {
+    font-family: "Manrope";
+    src: url("/fonts/manrope-latin-var.woff2") format("woff2");
+    font-weight: 600 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter-latin-var.woff2") format("woff2");
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+// Metric matched fallbacks: text set in Arial (or the metric compatible Liberation Sans)
+// is scaled to the web font's width and line metrics, so the swap does not rewrap text
+// or shift the layout. Ratios measured in Chrome against Inter 400 and Manrope 800.
+@font-face {
+    font-family: "Inter Fallback";
+    src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+    size-adjust: 106.8%;
+    ascent-override: 90.8%;
+    descent-override: 22.5%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Manrope Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+    font-weight: 600 800;
+    size-adjust: 101.6%;
+    ascent-override: 105.3%;
+    descent-override: 29.5%;
+    line-gap-override: 0%;
+}

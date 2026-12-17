@@ -1,0 +1,39 @@
+.enquiry {
+    background: $navy; color: #fff; padding-block: clamp(3.5rem, 7vw, 6rem);
+    border-top: 3px solid $teal;
+
+    &__grid { display: grid; gap: 2.5rem;
+        @include media-breakpoint-up(lg) { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    }
+    &__title { margin: 0 0 1rem; color: #fff; font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); letter-spacing: -.03em; }
+    &__sub { margin: 0 0 1.75rem; max-width: 40ch; color: rgba(#fff, .78); }
+    &__phone { display: inline-flex; flex-direction: column; gap: .2rem; padding-top: 1.25rem; border-top: 1px solid $line-dark; color: #fff; text-decoration: none;
+        small { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: $teal-light; }
+        span { font-family: $font-family-display; font-size: 1.35rem; font-weight: 700; }
+        &:hover span { color: $teal-light; }
+    }
+}
+
+.enquiry-form {
+    &__fields { display: grid; gap: 1.25rem 1.5rem; grid-template-columns: minmax(0, 1fr);
+        @include media-breakpoint-up(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    &__field label { display: block; margin-bottom: .45rem; font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(#fff, .75); }
+    .form-control, .form-select {
+        min-height: 50px; background-color: rgba(#fff, .06); color: #fff;
+        border: 0; border-bottom: 1px solid rgba(#fff, .4); border-radius: 0; padding-inline: .1rem;
+        &::placeholder { color: rgba(#fff, .45); }
+        &:focus { background-color: rgba(#fff, .1); border-bottom-color: $teal-light; box-shadow: 0 2px 0 0 $teal-light; }
+    }
+    .form-control { padding-inline: .9rem; }
+    .form-select { padding-left: .9rem; color: #fff; --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); option { color: $ink; } }
+    &__field--wide, &__field--submit { grid-column: 1 / -1; }
+    &__field--submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding-top: .5rem;
+        .btn { min-width: 220px; min-height: 50px; }
+    }
+    .btn[disabled] { opacity: .6; }
+    &__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    &__status { margin: 1.25rem 0 0; padding: .9rem 1.1rem; background: rgba(#fff, .08); border-left: 2px solid $gold; color: #fff; font-size: .95rem;
+        a { color: $teal-light; }
+    }
+}
