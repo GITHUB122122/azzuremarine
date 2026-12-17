@@ -1,0 +1,37 @@
+# Render Blueprint for the client demo (free Docker web service).
+# Optional: the same values can be entered by hand in the Render dashboard (see README.md, "Render demo").
+services:
+  - type: web
+    name: azzuremarine-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeploy: false
+    envVars:
+      - key: APP_KEY
+        sync: false          # paste the output of: php artisan key:generate --show
+      - key: APP_URL
+        sync: false          # the service URL, e.g. https://azzuremarine-demo.onrender.com
+      - key: SITE_URL
+        sync: false          # same as APP_URL for the demo (canonical, Open Graph and sitemap links)
+      - key: APP_NAME
+        value: Azzure Marine Associates
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: SEO_INDEXABLE
+        value: "false"       # keeps the demo out of search indexes
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: TRUSTED_PROXIES
+        value: "*"

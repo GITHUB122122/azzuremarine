@@ -57,6 +57,7 @@ Production `.env` (values only, never commit the file): `APP_ENV=production`, `A
 | `resources/scss/` | `_settings` (brand tokens), `_base`, `components/*` |
 | `resources/js/app.js` | Mobile nav, solid header on scroll (IntersectionObserver, no scroll listener), reveal on scroll, enquiry form behaviour |
 | `deploy/apache/azzuremarine.conf` | Production Apache directives: Brotli/gzip, cache headers, MIME types |
+| `Dockerfile`, `.dockerignore`, `docker/`, `render.yaml` | Container image and Render Blueprint for the client demo (see Render demo) |
 | `resources/images/source/` | Original image sources (not served) |
 | `public/images/` | Generated production images (commit these) |
 
@@ -183,6 +184,45 @@ Search the code for `BACKEND INTEGRATION POINT`.
    Validate on the server, rate limit the route (for example with `throttle:5,1`), and deliver by mail or queue.
    **Until that route exists, the form transmits nothing.** The submit button stays disabled without JS. With JS, the form validates in the browser and shows a notice with the office phone numbers.
 3. **Email:** set `CONTACT_EMAIL` once the client confirms the mailbox. It then appears in the footer, the contact page, the Terms GDPR clause and the structured data.
+
+## Render demo (Docker)
+
+The project ships a container for Render's free Docker web service, for showing the site to the client. It is a staging demo: it stays `noindex`, `APP_DEBUG=false`, and the enquiry forms remain in demo mode (no `enquiries.store` route, so nothing is transmitted).
+
+**What the image does** (`Dockerfile`):
+
+1. Builds the Vite assets with Node 22 (`npm ci && npm run build`).
+2. Runtime: PHP 8.3 with Apache 2.4 (Debian bookworm). OPcache is added; the other Laravel extensions are built into the official image. Composer installs production dependencies only (`--no-dev`, optimised autoloader).
+3. Apache listens on `0.0.0.0:$PORT` (Render sets `PORT`, default 10000) with `DocumentRoot` at `public/` (`docker/apache/site.conf`). It includes `deploy/apache/azzuremarine.conf`, so Brotli/gzip and the one year immutable caching for `/build`, `/fonts` and `/images` are the same as in production. Logs go to Render's log stream.
+4. On start (`docker/entrypoint.sh`), it runs `config:cache`, `route:cache` and `view:cache` with Render's environment variables, then starts Apache.
+
+No database is used: sessions and cache are files inside the container. Render's free filesystem is temporary, which only means sessions reset on redeploy or after the service sleeps (free services sleep after about 15 minutes idle and take a short while to wake on the next visit, so the first load after a pause is not representative of performance).
+
+**Deploying** (by whoever owns the Render account; nothing has been deployed):
+
+1. Push the repository to GitHub or GitLab, without `.env` (it is in `.gitignore` and `.dockerignore`).
+2. In Render, choose New, then Blueprint, and select the repository (uses `render.yaml`), or New, then Web Service, runtime Docker, plan Free, health check path `/up`, and add the variables below by hand.
+3. Generate a key locally with `php artisan key:generate --show` and paste it into `APP_KEY`. Set `APP_URL` and `SITE_URL` to the service URL once Render shows it, then redeploy (Manual Deploy).
+
+**Environment variables**
+
+| Variable | Value | Required | Notes |
+|---|---|---|---|
+| `APP_KEY` | output of `php artisan key:generate --show` | Yes | Secret: enter in Render only, never commit. If missing, a temporary key is generated at start and a warning is logged. |
+| `APP_URL` | `https://<service>.onrender.com` | Yes | |
+| `SITE_URL` | same as `APP_URL` | Yes | Canonical, Open Graph and sitemap links. Without it they point at www.azzuremarine.com, whose current site does not have these pages or images. |
+| `SEO_INDEXABLE` | `false` | Keep | `noindex` meta and header, `robots.txt` `Disallow: /`. Do not change on the demo. |
+| `APP_DEBUG` | `false` | Keep | |
+| `APP_ENV` | `production` | Keep | |
+| `SESSION_DRIVER` / `CACHE_STORE` | `file` | Keep | No database needed. |
+| `QUEUE_CONNECTION` | `sync` | Keep | |
+| `LOG_CHANNEL` / `LOG_LEVEL` | `stderr` / `warning` | Keep | |
+| `TRUSTED_PROXIES` | `*` | Keep | Render terminates HTTPS at its proxy; this makes Laravel generate `https://` asset URLs (otherwise CSS and fonts are blocked as mixed content). |
+| `CONTACT_EMAIL` | client mailbox | Optional | Only once the client confirms it. |
+
+All "Keep" values are also defaults in the Dockerfile, so the demo is safe even if they are not entered. `PORT` is set by Render; do not add it.
+
+The demo URL is publicly reachable (only unindexed), so share it only with the client.
 
 ## Production server
 

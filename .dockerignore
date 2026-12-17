@@ -1,0 +1,42 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+auth.json
+
+# Version control, editors, OS files
+.git
+.gitignore
+.vscode
+.idea
+.fleet
+.zed
+.DS_Store
+Thumbs.db
+
+# Installed or built inside the image
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+
+# Runtime state
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+storage/pail
+bootstrap/cache/*.php
+*.log
+.phpunit.cache
+.phpunit.result.cache
+
+# Not needed at run time: tests, design references, image sources (public/images holds the built variants)
+tests
+references
+resources/images/source
+Dockerfile
+.dockerignore
+render.yaml
