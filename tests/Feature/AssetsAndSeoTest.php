@@ -90,6 +90,31 @@ class AssetsAndSeoTest extends TestCase
         }
     }
 
+    public function test_services_about_and_contact_have_prioritised_photo_banners(): void
+    {
+        foreach (['/services' => 'services', '/about' => 'about', '/contact' => 'contact'] as $path => $banner) {
+            $html = $this->get($path)->getContent();
+
+            preg_match('#<picture class="page-header__backdrop">.*?</picture>#s', $html, $picture);
+            $this->assertNotEmpty($picture, "{$path} has no banner photo");
+            $this->assertStringContainsString('fetchpriority="high"', $picture[0]);
+            $this->assertStringNotContainsString('loading="lazy"', $picture[0]);
+            $this->assertMatchesRegularExpression('#alt="[^"]+"#', $picture[0], "{$path} banner needs alt text");
+            // Wide crop for tablets and desktops, portrait crop for phones, in AVIF and WebP.
+            foreach (['12x5', '4x5'] as $crop) {
+                foreach (['avif', 'webp'] as $format) {
+                    $this->assertMatchesRegularExpression("#/images/banners/{$banner}-{$crop}-\\d+\\.{$format}\\?v=\\d+ \\d+w#", $picture[0]);
+                }
+            }
+            $this->assertStringContainsString('page-header--banner', $html);
+        }
+
+        // Service detail and Terms keep their existing headers.
+        foreach (['/services/bunker-surveys', '/terms-and-conditions'] as $path) {
+            $this->assertStringNotContainsString('page-header--banner', $this->get($path)->getContent());
+        }
+    }
+
     public function test_service_pages_link_to_related_services(): void
     {
         foreach (config('site.services') as $service) {

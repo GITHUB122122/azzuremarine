@@ -9,7 +9,7 @@
     :structured-data="$structuredData">
 
     <x-page-header eyebrow="About Us" title="About Azzure Marine Associates" :lead="$site['company']['tagline']" :breadcrumbs="$breadcrumbs"
-        image="images/photos/bridge-helm" image-alt="Ship's officer at the helm on the bridge" />
+        background="images/banners/about" background-alt="Tanker berthed at a coastal oil terminal below green hills" />
 
     <section class="section" aria-labelledby="who-title">
         <div class="container">

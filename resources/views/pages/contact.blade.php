@@ -7,7 +7,8 @@
     description="Contact Azzure Marine Associates FZE in Fujairah, UAE. Call +971 9 228 2978 or +971 56 208 1499, or send an enquiry about your marine survey."
     :structured-data="$structuredData">
 
-    <x-page-header eyebrow="Contact Us" title="Contact Azzure Marine Associates" :lead="$contact['intro']" :breadcrumbs="$breadcrumbs" />
+    <x-page-header eyebrow="Contact Us" title="Contact Azzure Marine Associates" :lead="$contact['intro']" :breadcrumbs="$breadcrumbs"
+        background="images/banners/contact" background-alt="View from a ship's bridge over the helm towards open sea" />
 
     <section class="section" aria-label="Contact details and enquiry form">
         <div class="container contact-layout">

@@ -81,6 +81,6 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid $teal; outline-offset: 3px;
 }
-:where(.site-header, .hero, .enquiry, .form-panel, .cta-band, .site-footer) :where(a, button, input, select, textarea):focus-visible {
+:where(.site-header, .hero, .page-header--banner, .enquiry, .form-panel, .cta-band, .site-footer) :where(a, button, input, select, textarea):focus-visible {
     outline-color: $teal-light;
 }

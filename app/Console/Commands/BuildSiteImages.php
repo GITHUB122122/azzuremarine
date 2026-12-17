@@ -19,7 +19,7 @@ use RuntimeException;
  */
 class BuildSiteImages extends Command
 {
-    protected $signature = 'site:images {--quality-webp=72 : WebP quality} {--quality-avif=48 : AVIF quality} {--only= : Build one group only (hero)}';
+    protected $signature = 'site:images {--quality-webp=72 : WebP quality} {--quality-avif=48 : AVIF quality} {--only= : Build one group only (hero or banners)}';
 
     protected $description = 'Generate responsive AVIF/WebP images for the website';
 
@@ -36,12 +36,34 @@ class BuildSiteImages extends Command
         'bridge-helm' => [0.42, 0.5],
     ];
 
+    /**
+     * Inner page banners (Services, About, Contact): full width photo behind the page header.
+     * Built from the existing sources: banner name => [source, wide focus, mobile focus].
+     */
+    private const BANNERS = [
+        'services' => ['services/cargo-inspection-port-captaincy.jpg', [0.5, 0.42], [0.42, 0.5]],
+        'about' => ['photos/coastal-oil-terminal.jpg', [0.5, 0.42], [0.76, 0.55]],
+        'contact' => ['photos/bridge-helm.jpg', [0.5, 0.4], [0.46, 0.5]],
+    ];
+
     public function handle(): int
     {
         $source = resource_path('images/source');
         $out = public_path('images');
-        foreach (['services', 'photos', 'team', 'og'] as $dir) {
+        foreach (['services', 'photos', 'team', 'og', 'banners'] as $dir) {
             File::ensureDirectoryExists("{$out}/{$dir}");
+        }
+
+        // Banners: 12:5 for screens 768px and wider (the CSS crops to the 360 to 420px band),
+        // 4:5 for phones. They sit under a dark overlay, so the default quality is ample.
+        if (in_array($this->option('only'), [null, 'banners'], true)) {
+            foreach (self::BANNERS as $name => [$file, $wideFocus, $mobileFocus]) {
+                $this->variants("{$source}/{$file}", "{$out}/banners/{$name}-12x5", [960, 1440, 1920], [12, 5], $wideFocus);
+                $this->variants("{$source}/{$file}", "{$out}/banners/{$name}-4x5", [480, 800], [4, 5], $mobileFocus);
+            }
+            if ($this->option('only') === 'banners') {
+                return self::SUCCESS;
+            }
         }
 
         // Hero: full 16:9 frame for landscape screens, portrait crop around the bow for portrait screens.

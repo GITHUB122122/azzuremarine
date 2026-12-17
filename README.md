@@ -73,13 +73,14 @@ This reads `resources/images/source/` and writes AVIF and WebP files to `public/
 |---|---|---|
 | `source/hero-ship.png` (2720×1530) | `hero-ship-{960,1440,1920,2560}` full frame (landscape screens); `hero-ship-tablet-{768,1148}` 3:4 crop (portrait tablets, aspect 0.65 to 1); `hero-ship-portrait-{480,768,918}` 3:5 crop (phones); `og/home.jpg` 1200×630 | `components/hero.blade.php`, layout |
 | `source/services/{slug}.jpg` | `services/{slug}-4x5-{400,560,640,800}` (cards, detail headers), `-3x2-{480,800,1200}` (services list, structured data), `og/{slug}.jpg` 1200×630 (link previews) | `service-card`, `services/index`, `services/show` |
-| `source/photos/{name}.jpg` | `photos/{name}-3x2-{800,1280,1600}` and `-4x5-{640,960}` | homepage about band, About header |
+| `source/photos/{name}.jpg` | `photos/{name}-3x2-{800,1280,1600}` and `-4x5-{640,960}` | homepage about band |
+| `BANNERS` map in the command (existing service and photo sources) | `banners/{services,about,contact}-12x5-{960,1440,1920}` (768px and wider) and `-4x5-{480,800}` (phones) | full width banners on Services (container terminal), About (coastal oil terminal) and Contact (ship's bridge) through `page-header`'s `background` prop |
 | `source/team/*.jpg` | `team/{name}-{280,541}` | About page |
 | `source/azzure-marine-mark.png` | `azzure-marine-mark-{56,112}` WebP and PNG | header, footer, icons |
 
 Crops are centred unless the focal point is set in the `FOCUS` map at the top of `app/Console/Commands/BuildSiteImages.php`. `ServiceCatalog` stores a service's image as a base path (`images/services/{slug}`); the views add the ratio and width.
 
-To replace a photo, overwrite the source file with the same name, then rerun the command (`--only=hero` rebuilds just the hero and its share image). No template changes are needed if the source is at least 1600px wide (2560px for the hero). URLs change automatically (`?v=`), so browsers and caches fetch the new file.
+To replace a photo, overwrite the source file with the same name, then rerun the command (`--only=hero` rebuilds just the hero and its share image; `--only=banners` just the three page banners). No template changes are needed if the source is at least 1600px wide (2560px for the hero). URLs change automatically (`?v=`), so browsers and caches fetch the new file.
 
 Encoding: AVIF 48 and WebP 72 by default; the hero uses AVIF 62 and WebP 82 with a light sharpen. Service images up to 640px wide are held to the 60 KB budget: if a file is larger, the command re-encodes it at lower quality in steps of 4, never below AVIF 36 or WebP 56 (the `q` column in the output shows the quality used). Only the detailed Hull & Machinery photo needs this (AVIF 640px: 59 KB at q36). Its WebP fallback, used only by browsers without AVIF, stays above the budget at the WebP floor.
 

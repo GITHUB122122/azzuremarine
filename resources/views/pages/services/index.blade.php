@@ -5,7 +5,8 @@
 
     <x-page-header eyebrow="Marine services" title="Marine Surveying & Inspection Services"
         lead="Azzure Marine Associates is a UAE based marine surveying company providing quality services to ship owners, ship managers, ship charterers and maritime operators."
-        :breadcrumbs="$breadcrumbs" />
+        :breadcrumbs="$breadcrumbs"
+        background="images/banners/services" background-alt="Container cranes loading a container ship at a port terminal" />
 
     <section class="section" aria-labelledby="services-title">
         <div class="container">
