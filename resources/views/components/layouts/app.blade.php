@@ -40,8 +40,8 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $site['canonical_url'].'/'.$ogImage }}">
 
-    <link rel="icon" type="image/png" sizes="112x117" href="{{ Img::to('images/azzure-marine-mark-112.png') }}">
-    <link rel="apple-touch-icon" href="{{ Img::to('images/azzure-marine-mark-112.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ Img::to('images/azzure-icon-48.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ Img::to('images/azzure-icon-180.png') }}">
 
     <link rel="preload" href="{{ asset('fonts/manrope-latin-var.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-var.woff2') }}" as="font" type="font/woff2" crossorigin>

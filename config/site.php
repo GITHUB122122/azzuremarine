@@ -29,7 +29,8 @@ return [
         'tagline' => 'A leading firm in providing quality services to ship owners, ship managers, ship charterers & maritime operators.',
         'summary' => 'Azzure Marine Associates is a UAE based marine surveying company operating from Fujairah, United Arab Emirates.',
         'experience' => 'Combined marine experience spanning over three decades forms the founding roots of Azzure Marine Associates.',
-        'logo' => 'images/azzure-marine-associates-logo.png',
+        // Full size blue lockup (transparent, for light backgrounds): Organization logo in structured data.
+        'logo' => 'images/azzure-blue.webp',
     ],
 
     // Homepage principles (short form), from the live homepage.

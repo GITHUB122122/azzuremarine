@@ -8,11 +8,7 @@
         <div class="site-footer__grid">
             <div class="site-footer__brand">
                 <a class="brand" href="{{ route('home') }}">
-                    <x-brand-mark :size="44" />
-                    <span class="brand__text">
-                        <span class="brand__name">Azzure Marine Associates</span>
-                        <span class="brand__sub brand__sub--plain">{{ $site['company']['descriptor'] }}</span>
-                    </span>
+                    <x-brand-logo tone="white" context="footer" />
                 </a>
                 <p class="site-footer__tagline">{{ $site['company']['tagline'] }}</p>
             </div>

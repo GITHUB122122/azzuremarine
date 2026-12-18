@@ -19,7 +19,7 @@ use RuntimeException;
  */
 class BuildSiteImages extends Command
 {
-    protected $signature = 'site:images {--quality-webp=72 : WebP quality} {--quality-avif=48 : AVIF quality} {--only= : Build one group only (hero or banners)}';
+    protected $signature = 'site:images {--quality-webp=72 : WebP quality} {--quality-avif=48 : AVIF quality} {--only= : Build one group only (hero, banners or logo)}';
 
     protected $description = 'Generate responsive AVIF/WebP images for the website';
 
@@ -52,6 +52,12 @@ class BuildSiteImages extends Command
         $out = public_path('images');
         foreach (['services', 'photos', 'team', 'og', 'banners'] as $dir) {
             File::ensureDirectoryExists("{$out}/{$dir}");
+        }
+
+        if ($this->option('only') === 'logo') {
+            $this->logos($source, $out);
+
+            return self::SUCCESS;
         }
 
         // Banners: 12:5 for screens 768px and wider (the CSS crops to the 360 to 420px band),
@@ -98,9 +104,7 @@ class BuildSiteImages extends Command
             $this->variants($file->getPathname(), "{$out}/team/".$file->getFilenameWithoutExtension(), [280, 541], null);
         }
 
-        // Brand mark: keep transparency, PNG fallback alongside WebP.
-        $this->variants($source.'/azzure-marine-mark.png', $out.'/azzure-marine-mark', [56, 112], null, ['webp', 'png']);
-        File::copy($source.'/azzure-marine-associates-logo.png', $out.'/azzure-marine-associates-logo.png');
+        $this->logos($source, $out);
 
         $this->info('Images written to public/images.');
 
@@ -180,6 +184,69 @@ class BuildSiteImages extends Command
                 } while ($over);
                 $this->line(sprintf('  %-62s %4dx%-4d %6.1f KB  q%d', str_replace(public_path().DIRECTORY_SEPARATOR, '', $file), $w, $h, filesize($file) / 1024, $quality));
             }
+        }
+    }
+
+    /**
+     * Client logo lockups (white for dark backgrounds, blue for light ones). Lossless WebP keeps
+     * the fine lines and transparency intact and is smaller than lossy for this artwork. The full
+     * size master is copied as well and serves as the structured data logo.
+     */
+    private function logos(string $source, string $out): void
+    {
+        foreach (['white', 'blue'] as $tone) {
+            $this->variants("{$source}/azzure-{$tone}.webp", "{$out}/azzure-{$tone}", [240, 480, 720], null, null, ['webp'], ['webp' => IMG_WEBP_LOSSLESS]);
+            File::copy("{$source}/azzure-{$tone}.webp", "{$out}/azzure-{$tone}.webp");
+        }
+        $this->favicon("{$source}/azzure-blue.webp", "{$out}/azzure-icon");
+    }
+
+    /**
+     * Square favicon and touch icon from the emblem at the left of the blue lockup, on white so it
+     * stays visible on dark browser tabs and home screens.
+     */
+    private function favicon(string $path, string $base): void
+    {
+        $src = $this->load($path);
+        // The emblem is the opaque run of columns before the first fully transparent gap.
+        $h = imagesy($src);
+        $left = null;
+        $right = null;
+        $top = $h;
+        $bottom = 0;
+        for ($x = 0; $x < imagesx($src); $x++) {
+            $hit = false;
+            for ($y = 0; $y < $h; $y++) {
+                if (((imagecolorat($src, $x, $y) >> 24) & 0x7F) < 120) {
+                    $hit = true;
+                    $top = min($top, $y);
+                    $bottom = max($bottom, $y);
+                }
+            }
+            if ($hit) {
+                $left ??= $x;
+                $right = $x;
+            } elseif ($left !== null) {
+                break;
+            }
+        }
+        if ($left === null) {
+            throw new RuntimeException("No emblem found in {$path}");
+        }
+
+        // Centre the emblem on a padded white square (reading outside the source would add black edges).
+        $ew = $right - $left + 1;
+        $eh = $bottom - $top + 1;
+        $size = (int) ceil(max($ew, $eh) * 1.16);
+        $square = imagecreatetruecolor($size, $size);
+        imagefill($square, 0, 0, imagecolorallocate($square, 255, 255, 255));
+        imagealphablending($square, true);
+        imagecopy($square, $src, intdiv($size - $ew, 2), intdiv($size - $eh, 2), $left, $top, $ew, $eh);
+        foreach ([48, 180] as $w) {
+            $dst = imagecreatetruecolor($w, $w);
+            imagecopyresampled($dst, $square, 0, 0, 0, 0, $w, $w, $size, $size);
+            imagepng($dst, "{$base}-{$w}.png", 9);
+            $this->line(sprintf('  %-62s %4dx%-4d %6.1f KB', str_replace(public_path().DIRECTORY_SEPARATOR, '', "{$base}-{$w}.png"), $w, $w, filesize("{$base}-{$w}.png") / 1024));
         }
     }
 

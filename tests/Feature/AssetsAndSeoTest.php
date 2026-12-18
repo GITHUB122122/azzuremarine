@@ -84,7 +84,7 @@ class AssetsAndSeoTest extends TestCase
         // Every other content image on the page is lazy loaded (the header logo is excluded).
         preg_match_all('#<img [^>]*>#', str_replace($hero[0], '', $html), $imgs);
         foreach ($imgs[0] as $img) {
-            if (! str_contains($img, 'azzure-marine-mark')) {
+            if (! str_contains($img, 'brand-logo--header')) {
                 $this->assertStringContainsString('loading="lazy"', $img);
             }
         }

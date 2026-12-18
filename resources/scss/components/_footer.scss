@@ -7,7 +7,7 @@
         @include media-breakpoint-up(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         @include media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) minmax(0, .8fr) minmax(0, 1.05fr); gap: 3rem; }
     }
-    .brand__name { font-size: 1rem; }
+    .brand-logo--footer { width: 280px; }
     &__tagline { margin: 1.25rem 0 0; max-width: 34ch; font-size: .92rem; line-height: 1.65; color: rgba(#fff, .6); }
     &__heading { margin: 0 0 1.1rem; padding-bottom: .8rem; border-bottom: 1px solid $line-dark; color: #fff; font-family: $font-family-sans-serif; font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
     &__nav ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 1.75rem; li { margin-bottom: .6rem; break-inside: avoid; line-height: 1.45; } }

@@ -76,7 +76,7 @@ This reads `resources/images/source/` and writes AVIF and WebP files to `public/
 | `source/photos/{name}.jpg` | `photos/{name}-3x2-{800,1280,1600}` and `-4x5-{640,960}` | homepage about band |
 | `BANNERS` map in the command (existing service and photo sources) | `banners/{services,about,contact}-12x5-{960,1440,1920}` (768px and wider) and `-4x5-{480,800}` (phones) | full width banners on Services (container terminal), About (coastal oil terminal) and Contact (ship's bridge) through `page-header`'s `background` prop |
 | `source/team/*.jpg` | `team/{name}-{280,541}` | About page |
-| `source/azzure-marine-mark.png` | `azzure-marine-mark-{56,112}` WebP and PNG | header, footer, icons |
+| `source/azzure-{white,blue}.webp` (1446×282 client lockups) | `azzure-{white,blue}-{240,480,720}` lossless WebP, a copy of each master, and `azzure-icon-{48,180}.png` (emblem on white) | `brand-logo` component (header, mobile menu, footer), structured data logo, favicon and touch icon |
 
 Crops are centred unless the focal point is set in the `FOCUS` map at the top of `app/Console/Commands/BuildSiteImages.php`. `ServiceCatalog` stores a service's image as a base path (`images/services/{slug}`); the views add the ratio and width.
 
@@ -105,7 +105,7 @@ Hero: `source/hero-ship.png` is the replacement photo supplied by the client tea
 
 Fonts: Manrope (600 to 800) and Inter (400 to 600) are self hosted as Latin variable WOFF2 files in `public/fonts/` (SIL Open Font License), declared in `resources/scss/_fonts.scss` and preloaded in the layout. Metric matched Arial fallbacks ("Inter Fallback", "Manrope Fallback") keep text from rewrapping when the web fonts swap in, which removed a 0.09 layout shift on service pages.
 
-Brand: the header and footer use the original logo mark, cropped from the official lockup and otherwise unaltered, with a text wordmark. The dark blue lockup text does not read on the navy header. The full original lockup is kept at `public/images/azzure-marine-associates-logo.png` and is used as the structured data logo.
+Brand: the client's logo lockups contain the emblem and the full company name, so no HTML wordmark is rendered beside them. `<x-brand-logo tone="white|blue" context="header|footer" />` outputs the lockup with srcset, `sizes` and explicit width and height (taken from the files, so the ratio always matches). Use the white tone on dark backgrounds (transparent homepage header, navy sticky header, mobile menu, footer) and the blue tone on light ones. Rendered widths: header 196 to 220px on phones, 236px from 576px, 248px from 992px and 272px from 1200px. The footer is 280px. These live in `_header.scss` and `_footer.scss`, and must match `sizes` in the component. The header logo loads eagerly and all other copies lazily. To replace the logo, overwrite the two masters in `resources/images/source/` and run `php artisan site:images --only=logo`. The full size blue master (`public/images/azzure-blue.webp`) is the structured data logo.
 
 ## SEO
 

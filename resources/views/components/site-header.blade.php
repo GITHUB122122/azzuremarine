@@ -3,11 +3,7 @@
 <header class="site-header @if ($overlay) site-header--overlay @endif" data-header>
     <div class="container site-header__inner">
         <a class="brand" href="{{ route('home') }}">
-            <x-brand-mark :size="46" />
-            <span class="brand__text">
-                <span class="brand__name">Azzure Marine</span>
-                <span class="brand__sub">Associates</span>
-            </span>
+            <x-brand-logo tone="white" context="header" />
         </a>
 
         <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" data-nav-toggle>

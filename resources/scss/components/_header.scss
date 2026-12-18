@@ -15,14 +15,18 @@
     &.is-scrolled:not(.site-header--overlay) { box-shadow: 0 8px 24px rgba($navy-900, .2); }
 }
 
+// The logo image already contains the full company name. Width drives the size (height follows the
+// artwork ratio via the width/height attributes), so it never distorts. Keep `sizes` in brand-logo in step.
 .brand {
-    display: inline-flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none;
-    &:hover { color: #fff; }
-    .brand-mark img { display: block; width: auto; }
-    &__text { display: flex; flex-direction: column; line-height: 1.05; }
-    &__name { font-family: $font-family-display; font-weight: 800; font-size: 1.12rem; letter-spacing: .08em; text-transform: uppercase; }
-    &__sub { margin-top: .3rem; font-size: .7rem; font-weight: 500; letter-spacing: .38em; text-transform: uppercase; color: rgba(#fff, .7); }
-    &__sub--plain { letter-spacing: .04em; text-transform: none; font-size: .85rem; }
+    display: inline-flex; align-items: center; flex-shrink: 0; max-width: 100%; text-decoration: none;
+    &:focus-visible { outline: 2px solid $teal-light; outline-offset: 6px; }
+}
+.brand-logo { display: block; height: auto; max-width: 100%; }
+.brand-logo--header {
+    width: clamp(196px, 58vw, 220px);
+    @include media-breakpoint-up(sm) { width: 236px; }
+    @include media-breakpoint-up(lg) { width: 248px; }
+    @include media-breakpoint-up(xl) { width: 272px; }
 }
 
 .nav-toggle {
