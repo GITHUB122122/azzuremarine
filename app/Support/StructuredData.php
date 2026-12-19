@@ -114,6 +114,20 @@ class StructuredData
         ];
     }
 
+    /** @param  array<array{question: string, answer: string}>  $faqs  Plain text, as shown on the page. */
+    public function faqPage(array $faqs): array
+    {
+        return [
+            '@type' => 'FAQPage',
+            '@id' => $this->absolute(route('home')).'#faq',
+            'mainEntity' => array_map(fn (array $faq) => [
+                '@type' => 'Question',
+                'name' => $faq['question'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer']],
+            ], $faqs),
+        ];
+    }
+
     public function graph(array ...$nodes): array
     {
         return ['@context' => 'https://schema.org', '@graph' => array_values($nodes)];

@@ -68,4 +68,35 @@ class HomePageTest extends TestCase
         $this->assertSame('Fujairah', $org['address']['addressLocality']);
         $this->assertCount(8, $org['hasOfferCatalog']['itemListElement']);
     }
+
+    public function test_homepage_sections_render_verified_content(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        foreach (['mission', 'values', 'who-we-serve', 'coverage', 'faq'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html, "Missing #{$id} section");
+        }
+        $this->assertStringContainsString(e(config('site.policies')[1]['text']), $html);
+        $this->assertStringContainsString('Ethics Policy', $html);
+        $this->assertSame(6, substr_count($html, 'class="audiences__item'));
+        $this->assertSame(8, substr_count($html, '<details class="faq__item"'));
+        $this->assertStringNotContainsString('{phone}', $html);
+
+        // Every Who We Serve link points at an official service page.
+        preg_match('#<ul class="audiences__grid">.*?</section>#s', $html, $audiences);
+        preg_match_all('#href="[^"]*/services/([a-z-]+)"#', $audiences[0], $links);
+        $this->assertNotEmpty($links[1]);
+        $slugs = array_column(config('site.services'), 'slug');
+        foreach ($links[1] as $slug) {
+            $this->assertContains($slug, $slugs);
+        }
+
+        // FAQ structured data mirrors the visible questions.
+        preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        $faq = collect(json_decode($m[1], true)['@graph'])->firstWhere('@type', 'FAQPage');
+        $this->assertCount(8, $faq['mainEntity']);
+        foreach ($faq['mainEntity'] as $question) {
+            $this->assertStringContainsString(e($question['name']), $html);
+        }
+    }
 }

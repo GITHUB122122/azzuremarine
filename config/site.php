@@ -33,12 +33,32 @@ return [
         'logo' => 'images/azzure-blue.webp',
     ],
 
-    // Homepage principles (short form), from the live homepage.
-    'principles' => [
-        ['title' => 'Core Values', 'text' => 'Integrity, excellence in service and innovation are the core values which drive our endeavours.'],
-        ['title' => 'Vision & Mission', 'text' => 'To be the preferred choice for the marine industry, insurers, cargo and asset owners seeking quality marine services.'],
-        ['title' => 'Quality Policy', 'text' => 'To deliver optimum results with consistent deliverables and provide service with excellence.'],
-        ['title' => 'Safety & Environment', 'text' => 'To observe safe working practices whilst carrying out assigned tasks and to conserve environmental resources.'],
+    /*
+    | Homepage sections. Every line is drawn from verified copy elsewhere in this file
+    | (tagline, Vision & Mission, policies, service descriptions, team, contact): no new claims.
+    | audiences: six client groups named in the tagline, the Vision & Mission statement
+    | and the service pages, each linked to the official services that name them.
+    | faqs: {phone} and {mobile} are filled from 'contact' by HomeController.
+    */
+    'home' => [
+        'audiences' => [
+            ['title' => 'Ship owners', 'text' => 'Marine and technical evaluation of a proposed vessel, and damage surveys following an incident.', 'services' => ['vessel-pre-purchase-inspections', 'hull-machinery-surveys']],
+            ['title' => 'Ship managers', 'text' => 'Audits of established SMS procedures, detecting areas for improvement and proposing preventive actions.', 'services' => ['ship-management-tmsa-audits']],
+            ['title' => 'Ship charterers', 'text' => 'On site bunker inspection before and after transfer, and port captaincy for principals.', 'services' => ['bunker-surveys', 'cargo-inspection-port-captaincy']],
+            ['title' => 'Tanker owners and operators', 'text' => 'TMSA audit preparation and training, and supervision of petroleum and chemical cargoes.', 'services' => ['ship-management-tmsa-audits', 'hydrocarbon-liquid-cargo-surveys']],
+            ['title' => 'Insurers and P&I interests', 'text' => 'Reporting and investigation through to the final claims and salvage process.', 'services' => ['pi-claims-surveys', 'hull-machinery-surveys']],
+            ['title' => 'Cargo and asset owners', 'text' => 'Sighting and recording of cargo and assets, and confirmation that cargo is secured for a sea voyage.', 'services' => ['cargo-inspection-port-captaincy', 'lashing-dunnage-verification']],
+        ],
+        'faqs' => [
+            ['question' => 'Where is Azzure Marine Associates based?', 'answer' => 'Azzure Marine Associates FZE operates from Fujairah, United Arab Emirates (PO Box 51072). Our partner office, Aalto Marine Services LLC, is located in Dubai.'],
+            ['question' => 'Which marine services do you provide?', 'answer' => 'Bunker surveys, P&I claims surveys, hull and machinery surveys, vessel pre purchase inspections, cargo inspection and port captaincy, hydrocarbon and liquid cargo surveys, ship management and TMSA audits, and lashing and dunnage verification.'],
+            ['question' => 'Who do you work with?', 'answer' => 'We provide quality services to ship owners, ship managers, ship charterers and maritime operators, as well as insurers, cargo and asset owners.'],
+            ['question' => 'What does a bunker survey cover?', 'answer' => 'We attend the principal\'s vessel to inspect bunkers before and after transfer, determine the quantity of bunkers transferred, and collate and test MARPOL samples as per laid out procedures.'],
+            ['question' => 'What is included in a vessel pre purchase inspection?', 'answer' => 'A marine and technical evaluation survey of the proposed vessel, which also covers the operational aspects of actual operational costing to the owners (OPEX).'],
+            ['question' => 'Do you support TMSA compliance?', 'answer' => 'Yes. We offer TMSA audit preparation, TMSA office audits, TMSA navigational audits and TMSA audit training for tanker owners and operators.'],
+            ['question' => 'What experience does the team bring?', 'answer' => 'Combined marine experience spanning over three decades forms the founding roots of the company. Capt. Rohit Garg is an experienced Aframax tanker master, a class qualified Lead Auditor and Internal Auditor, and an experienced navigator and port captain.'],
+            ['question' => 'How do I request an inspection?', 'answer' => 'Call the office on {phone} or mobile {mobile}, or complete the enquiry form with your vessel, port and the service you require.'],
+        ],
     ],
 
     // About page content, from https://www.azzuremarine.com/about.html
@@ -59,7 +79,7 @@ return [
 
     // Full company policies, from the live homepage.
     'policies' => [
-        ['title' => 'Core Values', 'icon' => 'check', 'text' => 'Integrity, excellence in service and innovation are the core values which drive our endeavours.'],
+        ['title' => 'Core Values', 'icon' => 'check', 'text' => 'Integrity, excellence in service and innovation are the core values which drive our endeavours.', 'highlights' => ['Integrity', 'Excellence in service', 'Innovation']],
         ['title' => 'Vision & Mission', 'icon' => 'compass', 'text' => 'To be the preferred choice for the marine industry, insurers, cargo and asset owners seeking quality marine services.'],
         ['title' => 'Quality Policy', 'icon' => 'shield', 'text' => 'To deliver optimum results with consistent deliverables and provide service with excellence.'],
         ['title' => 'Safety & Environmental Policy', 'icon' => 'leaf', 'text' => 'To observe safe working practices whilst carrying out assigned tasks, and to conserve environmental resources and avoid excessive usage of consumables.'],
